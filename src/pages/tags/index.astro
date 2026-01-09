@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { SITE_BASE } from '@/consts'
+
+const allPosts = await getCollection('blog')
+
+// Get all unique tags
+const tags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))]
+	.sort((a, b) => a.localeCompare(b))
+
+// Count posts per tag
+const tagCounts = tags.map((tag) => ({
+	name: tag,
+	count: allPosts.filter((post) => post.data.tags?.includes(tag)).length,
+}))
+---
+
+<BaseLayout>
+	<main class="app-container pt-36">
+		<h1 class="text-6xl pb-2 font-bold">Tags</h1>
+		<p class="text-lg opacity-70 mt-4">Browse posts by topic</p>
+	</main>
+	<section class="app-container py-12 mb-8">
+		<div class="flex flex-wrap gap-4">
+			{
+				tagCounts.map((tag) => (
+					<a
+						href={`${SITE_BASE}/tags/${tag.name}`}
+						class="px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-primary dark:hover:bg-primary-dark hover:text-white transition-colors"
+					>
+						{tag.name} ({tag.count})
+					</a>
+				))
+			}
+		</div>
+	</section>
+</BaseLayout>

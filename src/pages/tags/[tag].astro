@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import BlogCard from '../../components/BlogCard.astro'
+import { SITE_BASE } from '@/consts'
+
+export async function getStaticPaths() {
+	const allPosts = await getCollection('blog')
+	const uniqueTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))]
+
+	return uniqueTags.map((tag) => {
+		const filteredPosts = allPosts
+			.filter((post) => post.data.tags?.includes(tag))
+			.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+		return {
+			params: { tag },
+			props: { posts: filteredPosts },
+		}
+	})
+}
+
+type Props = {
+	posts: CollectionEntry<'blog'>[]
+}
+
+const { tag } = Astro.params
+const { posts } = Astro.props
+---
+
+<BaseLayout>
+	<main class="app-container pt-36">
+		<div class="flex items-center gap-4 mb-6">
+			<a
+				href={`${SITE_BASE}/tags`}
+				class="text-lg opacity-70 hover:opacity-100 transition-opacity"
+			>
+				← All Tags
+			</a>
+		</div>
+		<h1 class="text-6xl pb-2 font-bold">
+			Tag: <span class="text-primary dark:text-primary-dark">{tag}</span>
+		</h1>
+		<p class="text-lg opacity-70 mt-4">{posts.length} post{posts.length !== 1 ? 's' : ''}</p>
+	</main>
+	<section class="app-container py-12 mb-8">
+		<div class="posts-grid-container">
+			{posts.map((post) => <BlogCard post={post} />)}
+		</div>
+	</section>
+</BaseLayout>

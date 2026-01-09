@@ -20,6 +20,7 @@ const {
 	pubDate,
 	updatedDate,
 	coverImageCredit,
+	tags,
 	headings,
 	slug,
 	remarkPluginFrontmatter,
@@ -28,6 +29,7 @@ const {
 import BaseLayout from './BaseLayout.astro'
 import { Image } from 'astro:assets'
 import { Icon } from 'astro-icon/components'
+import { SITE_BASE } from '@/consts'
 
 const blogImages = import.meta.glob<{ default: ImageMetadata }>(
 	'/src/assets/blogimages/**/*.{jpeg,jpg,png,gif}'
@@ -89,6 +91,22 @@ const lastModified = dayjs(remarkPluginFrontmatter.lastModified)
 							</span>
 						</div>
 
+						<!-- Tags -->
+						{
+							tags && tags.length > 0 && (
+								<div class="flex flex-wrap gap-2 pb-4">
+									{tags.map((tag) => (
+										<a
+											href={`${SITE_BASE}/tags/${tag}`}
+											class="px-3 py-1 text-sm rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-primary dark:hover:bg-primary-dark hover:text-white transition-colors"
+										>
+											{tag}
+										</a>
+									))}
+								</div>
+							)
+						}
+
 						{
 							blogImages[coverImagePath] && (
 								<>
@@ -115,7 +133,7 @@ const lastModified = dayjs(remarkPluginFrontmatter.lastModified)
 					<!-- Suggest edit -->
 					<div class="flex justify-between mt-16 gap-4 flex-wrap italic">
 						<a
-							href={`https://github.com/yashjawale/yashjawale.github.io/edit/main/src/content/blog/${slug}.md`}
+							href={`https://github.com/HisenZhang/HisenZhang.github.io/edit/main/src/content/blog/${slug}.md`}
 							target="_blank"
 							rel="noopener noreferrer"
 							class="hover:underline underline-offset-4 opacity-70 hover:opacity-100"

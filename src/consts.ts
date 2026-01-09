@@ -27,6 +27,10 @@ export const WebsiteLinks = [
 		url: 'blog',
 	},
 	{
+		name: 'Tags',
+		url: 'tags',
+	},
+	{
 		name: 'About',
 		url: 'about',
 	},
