@@ -5,9 +5,17 @@ import { SITE_BASE } from '@/consts'
 
 const allPosts = await getCollection('blog')
 
+// Debug: Check what we're getting
+console.log('Total posts:', allPosts.length)
+console.log('Sample post tags:', allPosts[0]?.data.tags)
+
 // Get all unique tags
 const tags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))]
+	.filter(tag => tag) // Remove undefined/null
 	.sort((a, b) => a.localeCompare(b))
+
+console.log('Total tags found:', tags.length)
+console.log('Tags:', tags)
 
 // Count posts per tag
 const tagCounts = tags.map((tag) => ({

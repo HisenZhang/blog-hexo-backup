@@ -1,8 +1,8 @@
 ---
 title: 'First Blog with Hexo'
 pubDate: 2018-04-12 18:41:54
-tags: 
- - News
+tags:
+  - News
 description: "First Blog with Hexo"
 ---
 

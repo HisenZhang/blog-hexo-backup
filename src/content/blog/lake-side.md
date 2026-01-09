@@ -1,9 +1,9 @@
 ---
 title: 一人，一椅，一孤灯
 tags:
-- Meditation
+  - Meditation
 category: 
-- Spark
+  - Spark
 pubDate: 2022-10-22
 description: "一人，一椅，一孤灯"
 ---
